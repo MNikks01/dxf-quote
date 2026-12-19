@@ -1,0 +1,40 @@
+groups:
+  - name: api
+    rules:
+      - alert: ApiDown
+        expr: up{job="api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "API scrape target is down" }
+      - alert: HighErrorRate
+        expr: job:http_requests:error_ratio_5m{job="api"} > 0.02
+        for: 5m
+        labels: { severity: critical }
+        annotations: { summary: "More than 2% of API requests return 5xx" }
+      - alert: HighP99Latency
+        expr: route:http_request_duration_seconds:p99_5m > 1
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "p99 latency above 1 s on {{ $labels.route }}" }
+      - alert: DependencyDown
+        expr: min by (dependency) (dependency_up) == 0
+        for: 30m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.dependency }} has been failing for 30 minutes" }
+      - alert: ApiNotReady
+        expr: max_over_time(dependency_up{job="api",dependency="postgres"}[5m]) == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations: { summary: "API readiness is failing: Postgres unreachable" }
+  - name: quotes
+    rules:
+      - alert: DrawingsNeedReview
+        expr: quotes:review_ratio_1h > 0.5 and sum(increase(quotes_total{result=~"priced|review"}[1h])) > 10
+        for: 15m
+        labels: { severity: warning }
+        annotations: { summary: "Over half of the last hour's drawings could not be priced: the reader or the price book may be wrong" }
+      - alert: SlowDrawings
+        expr: drawing:read_seconds:p99_5m > 1
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Reading a drawing takes over 1 s, and other requests wait meanwhile; add API replicas" }

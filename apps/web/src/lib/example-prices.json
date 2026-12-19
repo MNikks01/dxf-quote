@@ -1,0 +1,54 @@
+{
+  "shopName": "Example Laser Works",
+  "shopDetails": "Plot 12, Industrial Area, Pune 411026\nAll figures here are examples",
+  "currency": "INR",
+  "timeZone": "Asia/Kolkata",
+  "materials": [
+    {
+      "name": "Mild steel",
+      "densityKgPerM3": 7850,
+      "pricePerKg": 68,
+      "thicknesses": [
+        { "mm": 1, "speedMmPerMinute": 20000, "pierceSeconds": 0.2 },
+        { "mm": 2, "speedMmPerMinute": 9000, "pierceSeconds": 0.3 },
+        { "mm": 3, "speedMmPerMinute": 4000, "pierceSeconds": 0.5 },
+        { "mm": 6, "speedMmPerMinute": 2400, "pierceSeconds": 1 },
+        { "mm": 10, "speedMmPerMinute": 1200, "pierceSeconds": 2 }
+      ]
+    },
+    {
+      "name": "Stainless steel 304",
+      "densityKgPerM3": 8000,
+      "pricePerKg": 240,
+      "thicknesses": [
+        { "mm": 1, "speedMmPerMinute": 22000, "pierceSeconds": 0.2 },
+        { "mm": 2, "speedMmPerMinute": 8000, "pierceSeconds": 0.4 },
+        { "mm": 3, "speedMmPerMinute": 4500, "pierceSeconds": 0.6 }
+      ]
+    },
+    {
+      "name": "Aluminium 5052",
+      "densityKgPerM3": 2680,
+      "pricePerKg": 310,
+      "thicknesses": [
+        { "mm": 2, "speedMmPerMinute": 11000, "pierceSeconds": 0.3 },
+        { "mm": 3, "speedMmPerMinute": 6000, "pierceSeconds": 0.5 }
+      ]
+    }
+  ],
+  "sheetWidthMm": 2500,
+  "sheetHeightMm": 1250,
+  "gapMm": 8,
+  "machineRatePerHour": 2400,
+  "setupFee": 300,
+  "markupPercent": 25,
+  "minimumOrder": 500,
+  "taxName": "GST",
+  "taxPercent": 18,
+  "baseDays": 2,
+  "machineMinutesPerDay": 420,
+  "workDays": [1, 2, 3, 4, 5, 6],
+  "holidays": [],
+  "validDays": 14,
+  "maxQuantity": 5000
+}
